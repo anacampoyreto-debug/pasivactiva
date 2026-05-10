@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Participios para la Pasiva PRO</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef4ff;margin:0;padding:20px;color:#222}
+.container{max-width:1300px;margin:auto}
+h1,h2{color:#163b65}
+.card{background:white;padding:20px;border-radius:18px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.word{background:#f8fbff;padding:14px;border-radius:12px;border:2px solid #dbeafe}
+.inf{color:#2563eb;font-weight:bold;font-size:20px}
+.past{color:#9333ea;font-weight:bold}
+.part{color:#16a34a;font-weight:bold;font-size:19px}
+.exercise{background:#fafafa;padding:15px;border-radius:12px;margin:15px 0}
+input{padding:10px;width:100%;max-width:520px;border-radius:8px;border:1px solid #ccc;margin-top:8px}
+button{padding:10px 16px;margin-top:10px;margin-right:6px;border:none;border-radius:10px;background:#2563eb;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#1d4ed8}
+.feedback{margin-top:10px;font-weight:bold}
+.good{color:green}.bad{color:red}
+.score{position:sticky;top:10px;background:#163b65;color:white;padding:12px;border-radius:12px;text-align:center;font-size:20px;margin-bottom:20px;z-index:100}
+.tip{background:#fff8dc;padding:12px;border-left:6px solid gold;border-radius:10px;margin-top:12px}
+.trans{color:#555;font-style:italic;margin-top:6px}
+.errorBox{background:#fee2e2;padding:15px;border-radius:12px}
+.reset{background:#9333ea}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="score">⭐ Puntos: <span id="score">0</span> | Nota: <span id="grade">0</span>/10 | Hechos: <span id="done">0</span>/78</div>
+
+<h1>PARTICIPIOS PARA LA PASIVA · NIVEL PRO</h1>
+
+<div class="card">
+<h2>Truco rápido</h2>
+<div class="tip">
+👉 En la pasiva SIEMPRE aparece un participio.<br><br>
+<b>Present passive:</b> is / are + participio → The language <b>is spoken</b>.<br>
+<b>Past passive:</b> was / were + participio → The bridge <b>was built</b>.<br><br>
+⚠ No confundas el pasado simple con el participio: <b>wrote</b> no sirve en pasiva; es <b>written</b>.
+</div>
+<button class="reset" onclick="resetAll()">🔄 Reiniciar</button>
+</div>
+
+<div class="card">
+<h2>Participios REGULARES</h2>
+<div class="grid">
+<div class="word"><span class="inf">work</span><br><span class="past">past: worked</span><br><span class="part">participle: worked</span><br><small>trabajar</small></div><div class="word"><span class="inf">play</span><br><span class="past">past: played</span><br><span class="part">participle: played</span><br><small>jugar</small></div><div class="word"><span class="inf">clean</span><br><span class="past">past: cleaned</span><br><span class="part">participle: cleaned</span><br><small>limpiar</small></div><div class="word"><span class="inf">visit</span><br><span class="past">past: visited</span><br><span class="part">participle: visited</span><br><small>visitar</small></div><div class="word"><span class="inf">open</span><br><span class="past">past: opened</span><br><span class="part">participle: opened</span><br><small>abrir</small></div><div class="word"><span class="inf">close</span><br><span class="past">past: closed</span><br><span class="part">participle: closed</span><br><small>cerrar</small></div><div class="word"><span class="inf">paint</span><br><span class="past">past: painted</span><br><span class="part">participle: painted</span><br><small>pintar</small></div><div class="word"><span class="inf">wash</span><br><span class="past">past: washed</span><br><span class="part">participle: washed</span><br><small>lavar</small></div><div class="word"><span class="inf">repair</span><br><span class="past">past: repaired</span><br><span class="part">participle: repaired</span><br><small>reparar</small></div><div class="word"><span class="inf">invent</span><br><span class="past">past: invented</span><br><span class="part">participle: invented</span><br><small>inventar</small></div><div class="word"><span class="inf">create</span><br><span class="past">past: created</span><br><span class="part">participle: created</span><br><small>crear</small></div><div class="word"><span class="inf">celebrate</span><br><span class="past">past: celebrated</span><br><span class="part">participle: celebrated</span><br><small>celebrar</small></div><div class="word"><span class="inf">discover</span><br><span class="past">past: discovered</span><br><span class="part">participle: discovered</span><br><small>descubrir</small></div><div class="word"><span class="inf">protect</span><br><span class="past">past: protected</span><br><span class="part">participle: protected</span><br><small>proteger</small></div><div class="word"><span class="inf">use</span><br><span class="past">past: used</span><br><span class="part">participle: used</span><br><small>usar</small></div><div class="word"><span class="inf">produce</span><br><span class="past">past: produced</span><br><span class="part">participle: produced</span><br><small>producir</small></div><div class="word"><span class="inf">design</span><br><span class="past">past: designed</span><br><span class="part">participle: designed</span><br><small>diseñar</small></div><div class="word"><span class="inf">organise</span><br><span class="past">past: organised</span><br><span class="part">participle: organised</span><br><small>organizar</small></div><div class="word"><span class="inf">include</span><br><span class="past">past: included</span><br><span class="part">participle: included</span><br><small>incluir</small></div><div class="word"><span class="inf">call</span><br><span class="past">past: called</span><br><span class="part">participle: called</span><br><small>llamar</small></div><div class="word"><span class="inf">consider</span><br><span class="past">past: considered</span><br><span class="part">participle: considered</span><br><small>considerar</small></div><div class="word"><span class="inf">damage</span><br><span class="past">past: damaged</span><br><span class="part">participle: damaged</span><br><small>dañar</small></div><div class="word"><span class="inf">collect</span><br><span class="past">past: collected</span><br><span class="part">participle: collected</span><br><small>recoger</small></div><div class="word"><span class="inf">return</span><br><span class="past">past: returned</span><br><span class="part">participle: returned</span><br><small>devolver</small></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Participios IRREGULARES · infinitivo / pasado / participio</h2>
+<div class="grid">
+<div class="word"><span class="inf">write</span><br><span class="past">past: wrote</span><br><span class="part">participle: written</span><br><small>escribir</small></div><div class="word"><span class="inf">give</span><br><span class="past">past: gave</span><br><span class="part">participle: given</span><br><small>dar</small></div><div class="word"><span class="inf">see</span><br><span class="past">past: saw</span><br><span class="part">participle: seen</span><br><small>ver</small></div><div class="word"><span class="inf">speak</span><br><span class="past">past: spoke</span><br><span class="part">participle: spoken</span><br><small>hablar</small></div><div class="word"><span class="inf">build</span><br><span class="past">past: built</span><br><span class="part">participle: built</span><br><small>construir</small></div><div class="word"><span class="inf">buy</span><br><span class="past">past: bought</span><br><span class="part">participle: bought</span><br><small>comprar</small></div><div class="word"><span class="inf">teach</span><br><span class="past">past: taught</span><br><span class="part">participle: taught</span><br><small>enseñar</small></div><div class="word"><span class="inf">send</span><br><span class="past">past: sent</span><br><span class="part">participle: sent</span><br><small>enviar</small></div><div class="word"><span class="inf">make</span><br><span class="past">past: made</span><br><span class="part">participle: made</span><br><small>hacer/fabricar</small></div><div class="word"><span class="inf">take</span><br><span class="past">past: took</span><br><span class="part">participle: taken</span><br><small>tomar/llevar</small></div><div class="word"><span class="inf">tell</span><br><span class="past">past: told</span><br><span class="part">participle: told</span><br><small>contar/decir</small></div><div class="word"><span class="inf">show</span><br><span class="past">past: showed</span><br><span class="part">participle: shown</span><br><small>mostrar</small></div><div class="word"><span class="inf">do</span><br><span class="past">past: did</span><br><span class="part">participle: done</span><br><small>hacer</small></div><div class="word"><span class="inf">eat</span><br><span class="past">past: ate</span><br><span class="part">participle: eaten</span><br><small>comer</small></div><div class="word"><span class="inf">drink</span><br><span class="past">past: drank</span><br><span class="part">participle: drunk</span><br><small>beber</small></div><div class="word"><span class="inf">go</span><br><span class="past">past: went</span><br><span class="part">participle: gone</span><br><small>ir</small></div><div class="word"><span class="inf">break</span><br><span class="past">past: broke</span><br><span class="part">participle: broken</span><br><small>romper</small></div><div class="word"><span class="inf">know</span><br><span class="past">past: knew</span><br><span class="part">participle: known</span><br><small>conocer/saber</small></div><div class="word"><span class="inf">find</span><br><span class="past">past: found</span><br><span class="part">participle: found</span><br><small>encontrar</small></div><div class="word"><span class="inf">sell</span><br><span class="past">past: sold</span><br><span class="part">participle: sold</span><br><small>vender</small></div><div class="word"><span class="inf">read</span><br><span class="past">past: read</span><br><span class="part">participle: read</span><br><small>leer</small></div><div class="word"><span class="inf">bring</span><br><span class="past">past: brought</span><br><span class="part">participle: brought</span><br><small>traer</small></div><div class="word"><span class="inf">choose</span><br><span class="past">past: chose</span><br><span class="part">participle: chosen</span><br><small>elegir</small></div><div class="word"><span class="inf">forget</span><br><span class="past">past: forgot</span><br><span class="part">participle: forgotten</span><br><small>olvidar</small></div><div class="word"><span class="inf">hear</span><br><span class="past">past: heard</span><br><span class="part">participle: heard</span><br><small>oír</small></div><div class="word"><span class="inf">keep</span><br><span class="past">past: kept</span><br><span class="part">participle: kept</span><br><small>guardar/mantener</small></div><div class="word"><span class="inf">leave</span><br><span class="past">past: left</span><br><span class="part">participle: left</span><br><small>dejar/salir</small></div><div class="word"><span class="inf">meet</span><br><span class="past">past: met</span><br><span class="part">participle: met</span><br><small>conocer/quedar</small></div><div class="word"><span class="inf">pay</span><br><span class="past">past: paid</span><br><span class="part">participle: paid</span><br><small>pagar</small></div><div class="word"><span class="inf">put</span><br><span class="past">past: put</span><br><span class="part">participle: put</span><br><small>poner</small></div><div class="word"><span class="inf">say</span><br><span class="past">past: said</span><br><span class="part">participle: said</span><br><small>decir</small></div><div class="word"><span class="inf">sing</span><br><span class="past">past: sang</span><br><span class="part">participle: sung</span><br><small>cantar</small></div><div class="word"><span class="inf">steal</span><br><span class="past">past: stole</span><br><span class="part">participle: stolen</span><br><small>robar</small></div><div class="word"><span class="inf">wear</span><br><span class="past">past: wore</span><br><span class="part">participle: worn</span><br><small>llevar puesto</small></div><div class="word"><span class="inf">win</span><br><span class="past">past: won</span><br><span class="part">participle: won</span><br><small>ganar</small></div><div class="word"><span class="inf">think</span><br><span class="past">past: thought</span><br><span class="part">participle: thought</span><br><small>pensar</small></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Ejercicios intensivos</h2>
+<div class="exercise">
+<p><b>1.</b> work → ______</p>
+<div class="trans">trabajar → participio</div>
+<input id="q1" autocomplete="off">
+<button onclick="check('q1',"worked",'f1',"Regular: work + -ed = worked")">Comprobar</button>
+<div id="f1" class="feedback"></div>
+</div><div class="exercise">
+<p><b>2.</b> play → ______</p>
+<div class="trans">jugar → participio</div>
+<input id="q2" autocomplete="off">
+<button onclick="check('q2',"played",'f2',"Regular: play + -ed = played")">Comprobar</button>
+<div id="f2" class="feedback"></div>
+</div><div class="exercise">
+<p><b>3.</b> clean → ______</p>
+<div class="trans">limpiar → participio</div>
+<input id="q3" autocomplete="off">
+<button onclick="check('q3',"cleaned",'f3',"Regular: clean + -ed = cleaned")">Comprobar</button>
+<div id="f3" class="feedback"></div>
+</div><div class="exercise">
+<p><b>4.</b> visit → ______</p>
+<div class="trans">visitar → participio</div>
+<input id="q4" autocomplete="off">
+<button onclick="check('q4',"visited",'f4',"Regular: visit + -ed = visited")">Comprobar</button>
+<div id="f4" class="feedback"></div>
+</div><div class="exercise">
+<p><b>5.</b> open → ______</p>
+<div class="trans">abrir → participio</div>
+<input id="q5" autocomplete="off">
+<button onclick="check('q5',"opened",'f5',"Regular: open + -ed = opened")">Comprobar</button>
+<div id="f5" class="feedback"></div>
+</div><div class="exercise">
+<p><b>6.</b> close → ______</p>
+<div class="trans">cerrar → participio</div>
+<input id="q6" autocomplete="off">
+<button onclick="check('q6',"closed",'f6',"Regular: close + -ed = closed")">Comprobar</button>
+<div id="f6" class="feedback"></div>
+</div><div class="exercise">
+<p><b>7.</b> paint → ______</p>
+<div class="trans">pintar → participio</div>
+<input id="q7" autocomplete="off">
+<button onclick="check('q7',"painted",'f7',"Regular: paint + -ed = painted")">Comprobar</button>
+<div id="f7" class="feedback"></div>
+</div><div class="exercise">
+<p><b>8.</b> wash → ______</p>
+<div class="trans">lavar → participio</div>
+<input id="q8" autocomplete="off">
+<button onclick="check('q8',"washed",'f8',"Regular: wash + -ed = washed")">Comprobar</button>
+<div id="f8" class="feedback"></div>
+</div><div class="exercise">
+<p><b>9.</b> repair → ______</p>
+<div class="trans">reparar → participio</div>
+<input id="q9" autocomplete="off">
+<button onclick="check('q9',"repaired",'f9',"Regular: repair + -ed = repaired")">Comprobar</button>
+<div id="f9" class="feedback"></div>
+</div><div class="exercise">
+<p><b>10.</b> invent → ______</p>
+<div class="trans">inventar → participio</div>
+<input id="q10" autocomplete="off">
+<button onclick="check('q10',"invented",'f10',"Regular: invent + -ed = invented")">Comprobar</button>
+<div id="f10" class="feedback"></div>
+</div><div class="exercise">
+<p><b>11.</b> create → ______</p>
+<div class="trans">crear → participio</div>
+<input id="q11" autocomplete="off">
+<button onclick="check('q11',"created",'f11',"Regular: create + -ed = created")">Comprobar</button>
+<div id="f11" class="feedback"></div>
+</div><div class="exercise">
+<p><b>12.</b> celebrate → ______</p>
+<div class="trans">celebrar → participio</div>
+<input id="q12" autocomplete="off">
+<button onclick="check('q12',"celebrated",'f12',"Regular: celebrate + -ed = celebrated")">Comprobar</button>
+<div id="f12" class="feedback"></div>
+</div><div class="exercise">
+<p><b>13.</b> discover → ______</p>
+<div class="trans">descubrir → participio</div>
+<input id="q13" autocomplete="off">
+<button onclick="check('q13',"discovered",'f13',"Regular: discover + -ed = discovered")">Comprobar</button>
+<div id="f13" class="feedback"></div>
+</div><div class="exercise">
+<p><b>14.</b> protect → ______</p>
+<div class="trans">proteger → participio</div>
+<input id="q14" autocomplete="off">
+<button onclick="check('q14',"protected",'f14',"Regular: protect + -ed = protected")">Comprobar</button>
+<div id="f14" class="feedback"></div>
+</div><div class="exercise">
+<p><b>15.</b> use → ______</p>
+<div class="trans">usar → participio</div>
+<input id="q15" autocomplete="off">
+<button onclick="check('q15',"used",'f15',"Regular: use + -ed = used")">Comprobar</button>
+<div id="f15" class="feedback"></div>
+</div><div class="exercise">
+<p><b>16.</b> produce → ______</p>
+<div class="trans">producir → participio</div>
+<input id="q16" autocomplete="off">
+<button onclick="check('q16',"produced",'f16',"Regular: produce + -ed = produced")">Comprobar</button>
+<div id="f16" class="feedback"></div>
+</div><div class="exercise">
+<p><b>17.</b> design → ______</p>
+<div class="trans">diseñar → participio</div>
+<input id="q17" autocomplete="off">
+<button onclick="check('q17',"designed",'f17',"Regular: design + -ed = designed")">Comprobar</button>
+<div id="f17" class="feedback"></div>
+</div><div class="exercise">
+<p><b>18.</b> organise → ______</p>
+<div class="trans">organizar → participio</div>
+<input id="q18" autocomplete="off">
+<button onclick="check('q18',"organised",'f18',"Regular: organise + -ed = organised")">Comprobar</button>
+<div id="f18" class="feedback"></div>
+</div><div class="exercise">
+<p><b>19.</b> write / wrote / ______</p>
+<div class="trans">escribir → falta el participio</div>
+<input id="q19" autocomplete="off">
+<button onclick="check('q19',"written",'f19',"Irregular: write / wrote / written")">Comprobar</button>
+<div id="f19" class="feedback"></div>
+</div><div class="exercise">
+<p><b>20.</b> give / gave / ______</p>
+<div class="trans">dar → falta el participio</div>
+<input id="q20" autocomplete="off">
+<button onclick="check('q20',"given",'f20',"Irregular: give / gave / given")">Comprobar</button>
+<div id="f20" class="feedback"></div>
+</div><div class="exercise">
+<p><b>21.</b> see / saw / ______</p>
+<div class="trans">ver → falta el participio</div>
+<input id="q21" autocomplete="off">
+<button onclick="check('q21',"seen",'f21',"Irregular: see / saw / seen")">Comprobar</button>
+<div id="f21" class="feedback"></div>
+</div><div class="exercise">
+<p><b>22.</b> speak / spoke / ______</p>
+<div class="trans">hablar → falta el participio</div>
+<input id="q22" autocomplete="off">
+<button onclick="check('q22',"spoken",'f22',"Irregular: speak / spoke / spoken")">Comprobar</button>
+<div id="f22" class="feedback"></div>
+</div><div class="exercise">
+<p><b>23.</b> build / built / ______</p>
+<div class="trans">construir → falta el participio</div>
+<input id="q23" autocomplete="off">
+<button onclick="check('q23',"built",'f23',"Irregular: build / built / built")">Comprobar</button>
+<div id="f23" class="feedback"></div>
+</div><div class="exercise">
+<p><b>24.</b> buy / bought / ______</p>
+<div class="trans">comprar → falta el participio</div>
+<input id="q24" autocomplete="off">
+<button onclick="check('q24',"bought",'f24',"Irregular: buy / bought / bought")">Comprobar</button>
+<div id="f24" class="feedback"></div>
+</div><div class="exercise">
+<p><b>25.</b> teach / taught / ______</p>
+<div class="trans">enseñar → falta el participio</div>
+<input id="q25" autocomplete="off">
+<button onclick="check('q25',"taught",'f25',"Irregular: teach / taught / taught")">Comprobar</button>
+<div id="f25" class="feedback"></div>
+</div><div class="exercise">
+<p><b>26.</b> send / sent / ______</p>
+<div class="trans">enviar → falta el participio</div>
+<input id="q26" autocomplete="off">
+<button onclick="check('q26',"sent",'f26',"Irregular: send / sent / sent")">Comprobar</button>
+<div id="f26" class="feedback"></div>
+</div><div class="exercise">
+<p><b>27.</b> make / made / ______</p>
+<div class="trans">hacer/fabricar → falta el participio</div>
+<input id="q27" autocomplete="off">
+<button onclick="check('q27',"made",'f27',"Irregular: make / made / made")">Comprobar</button>
+<div id="f27" class="feedback"></div>
+</div><div class="exercise">
+<p><b>28.</b> take / took / ______</p>
+<div class="trans">tomar/llevar → falta el participio</div>
+<input id="q28" autocomplete="off">
+<button onclick="check('q28',"taken",'f28',"Irregular: take / took / taken")">Comprobar</button>
+<div id="f28" class="feedback"></div>
+</div><div class="exercise">
+<p><b>29.</b> tell / told / ______</p>
+<div class="trans">contar/decir → falta el participio</div>
+<input id="q29" autocomplete="off">
+<button onclick="check('q29',"told",'f29',"Irregular: tell / told / told")">Comprobar</button>
+<div id="f29" class="feedback"></div>
+</div><div class="exercise">
+<p><b>30.</b> show / showed / ______</p>
+<div class="trans">mostrar → falta el participio</div>
+<input id="q30" autocomplete="off">
+<button onclick="check('q30',"shown",'f30',"Irregular: show / showed / shown")">Comprobar</button>
+<div id="f30" class="feedback"></div>
+</div><div class="exercise">
+<p><b>31.</b> do / did / ______</p>
+<div class="trans">hacer → falta el participio</div>
+<input id="q31" autocomplete="off">
+<button onclick="check('q31',"done",'f31',"Irregular: do / did / done")">Comprobar</button>
+<div id="f31" class="feedback"></div>
+</div><div class="exercise">
+<p><b>32.</b> eat / ate / ______</p>
+<div class="trans">comer → falta el participio</div>
+<input id="q32" autocomplete="off">
+<button onclick="check('q32',"eaten",'f32',"Irregular: eat / ate / eaten")">Comprobar</button>
+<div id="f32" class="feedback"></div>
+</div><div class="exercise">
+<p><b>33.</b> drink / drank / ______</p>
+<div class="trans">beber → falta el participio</div>
+<input id="q33" autocomplete="off">
+<button onclick="check('q33',"drunk",'f33',"Irregular: drink / drank / drunk")">Comprobar</button>
+<div id="f33" class="feedback"></div>
+</div><div class="exercise">
+<p><b>34.</b> go / went / ______</p>
+<div class="trans">ir → falta el participio</div>
+<input id="q34" autocomplete="off">
+<button onclick="check('q34',"gone",'f34',"Irregular: go / went / gone")">Comprobar</button>
+<div id="f34" class="feedback"></div>
+</div><div class="exercise">
+<p><b>35.</b> break / broke / ______</p>
+<div class="trans">romper → falta el participio</div>
+<input id="q35" autocomplete="off">
+<button onclick="check('q35',"broken",'f35',"Irregular: break / broke / broken")">Comprobar</button>
+<div id="f35" class="feedback"></div>
+</div><div class="exercise">
+<p><b>36.</b> know / knew / ______</p>
+<div class="trans">conocer/saber → falta el participio</div>
+<input id="q36" autocomplete="off">
+<button onclick="check('q36',"known",'f36',"Irregular: know / knew / known")">Comprobar</button>
+<div id="f36" class="feedback"></div>
+</div><div class="exercise">
+<p><b>37.</b> find / found / ______</p>
+<div class="trans">encontrar → falta el participio</div>
+<input id="q37" autocomplete="off">
+<button onclick="check('q37',"found",'f37',"Irregular: find / found / found")">Comprobar</button>
+<div id="f37" class="feedback"></div>
+</div><div class="exercise">
+<p><b>38.</b> sell / sold / ______</p>
+<div class="trans">vender → falta el participio</div>
+<input id="q38" autocomplete="off">
+<button onclick="check('q38',"sold",'f38',"Irregular: sell / sold / sold")">Comprobar</button>
+<div id="f38" class="feedback"></div>
+</div><div class="exercise">
+<p><b>39.</b> read / read / ______</p>
+<div class="trans">leer → falta el participio</div>
+<input id="q39" autocomplete="off">
+<button onclick="check('q39',"read",'f39',"Irregular: read / read / read")">Comprobar</button>
+<div id="f39" class="feedback"></div>
+</div><div class="exercise">
+<p><b>40.</b> bring / brought / ______</p>
+<div class="trans">traer → falta el participio</div>
+<input id="q40" autocomplete="off">
+<button onclick="check('q40',"brought",'f40',"Irregular: bring / brought / brought")">Comprobar</button>
+<div id="f40" class="feedback"></div>
+</div><div class="exercise">
+<p><b>41.</b> choose / chose / ______</p>
+<div class="trans">elegir → falta el participio</div>
+<input id="q41" autocomplete="off">
+<button onclick="check('q41',"chosen",'f41',"Irregular: choose / chose / chosen")">Comprobar</button>
+<div id="f41" class="feedback"></div>
+</div><div class="exercise">
+<p><b>42.</b> forget / forgot / ______</p>
+<div class="trans">olvidar → falta el participio</div>
+<input id="q42" autocomplete="off">
+<button onclick="check('q42',"forgotten",'f42',"Irregular: forget / forgot / forgotten")">Comprobar</button>
+<div id="f42" class="feedback"></div>
+</div><div class="exercise">
+<p><b>43.</b> hear / heard / ______</p>
+<div class="trans">oír → falta el participio</div>
+<input id="q43" autocomplete="off">
+<button onclick="check('q43',"heard",'f43',"Irregular: hear / heard / heard")">Comprobar</button>
+<div id="f43" class="feedback"></div>
+</div><div class="exercise">
+<p><b>44.</b> keep / kept / ______</p>
+<div class="trans">guardar/mantener → falta el participio</div>
+<input id="q44" autocomplete="off">
+<button onclick="check('q44',"kept",'f44',"Irregular: keep / kept / kept")">Comprobar</button>
+<div id="f44" class="feedback"></div>
+</div><div class="exercise">
+<p><b>45.</b> leave / left / ______</p>
+<div class="trans">dejar/salir → falta el participio</div>
+<input id="q45" autocomplete="off">
+<button onclick="check('q45',"left",'f45',"Irregular: leave / left / left")">Comprobar</button>
+<div id="f45" class="feedback"></div>
+</div><div class="exercise">
+<p><b>46.</b> meet / met / ______</p>
+<div class="trans">conocer/quedar → falta el participio</div>
+<input id="q46" autocomplete="off">
+<button onclick="check('q46',"met",'f46',"Irregular: meet / met / met")">Comprobar</button>
+<div id="f46" class="feedback"></div>
+</div><div class="exercise">
+<p><b>47.</b> pay / paid / ______</p>
+<div class="trans">pagar → falta el participio</div>
+<input id="q47" autocomplete="off">
+<button onclick="check('q47',"paid",'f47',"Irregular: pay / paid / paid")">Comprobar</button>
+<div id="f47" class="feedback"></div>
+</div><div class="exercise">
+<p><b>48.</b> put / put / ______</p>
+<div class="trans">poner → falta el participio</div>
+<input id="q48" autocomplete="off">
+<button onclick="check('q48',"put",'f48',"Irregular: put / put / put")">Comprobar</button>
+<div id="f48" class="feedback"></div>
+</div><div class="exercise">
+<p><b>49.</b> English is ______ in many countries.</p>
+<div class="trans">El inglés es hablado en muchos países.</div>
+<input id="q49" autocomplete="off">
+<button onclick="check('q49',"spoken",'f49',"speak \u2192 spoke \u2192 spoken")">Comprobar</button>
+<div id="f49" class="feedback"></div>
+</div><div class="exercise">
+<p><b>50.</b> The bridge was ______ in 1995.</p>
+<div class="trans">El puente fue construido en 1995.</div>
+<input id="q50" autocomplete="off">
+<button onclick="check('q50',"built",'f50',"build \u2192 built \u2192 built")">Comprobar</button>
+<div id="f50" class="feedback"></div>
+</div><div class="exercise">
+<p><b>51.</b> The book was ______ by Shakespeare.</p>
+<div class="trans">El libro fue escrito por Shakespeare.</div>
+<input id="q51" autocomplete="off">
+<button onclick="check('q51',"written",'f51',"write \u2192 wrote \u2192 written")">Comprobar</button>
+<div id="f51" class="feedback"></div>
+</div><div class="exercise">
+<p><b>52.</b> The windows were ______ yesterday.</p>
+<div class="trans">Las ventanas fueron limpiadas ayer.</div>
+<input id="q52" autocomplete="off">
+<button onclick="check('q52',"cleaned",'f52',"regular: clean \u2192 cleaned")">Comprobar</button>
+<div id="f52" class="feedback"></div>
+</div><div class="exercise">
+<p><b>53.</b> The festival is ______ every year.</p>
+<div class="trans">El festival se celebra cada año.</div>
+<input id="q53" autocomplete="off">
+<button onclick="check('q53',"celebrated",'f53',"regular: celebrate \u2192 celebrated")">Comprobar</button>
+<div id="f53" class="feedback"></div>
+</div><div class="exercise">
+<p><b>54.</b> The song was ______ by indigenous musicians.</p>
+<div class="trans">La canción fue cantada por músicos indígenas.</div>
+<input id="q54" autocomplete="off">
+<button onclick="check('q54',"sung",'f54',"sing \u2192 sang \u2192 sung")">Comprobar</button>
+<div id="f54" class="feedback"></div>
+</div><div class="exercise">
+<p><b>55.</b> The language is ______ by fewer people today.</p>
+<div class="trans">El idioma es hablado por menos personas hoy.</div>
+<input id="q55" autocomplete="off">
+<button onclick="check('q55',"spoken",'f55',"speak \u2192 spoken")">Comprobar</button>
+<div id="f55" class="feedback"></div>
+</div><div class="exercise">
+<p><b>56.</b> The car was ______ after the accident.</p>
+<div class="trans">El coche fue reparado después del accidente.</div>
+<input id="q56" autocomplete="off">
+<button onclick="check('q56',"repaired",'f56',"repair \u2192 repaired")">Comprobar</button>
+<div id="f56" class="feedback"></div>
+</div><div class="exercise">
+<p><b>57.</b> The museum was ______ by many tourists.</p>
+<div class="trans">El museo fue visitado por muchos turistas.</div>
+<input id="q57" autocomplete="off">
+<button onclick="check('q57',"visited",'f57',"visit \u2192 visited")">Comprobar</button>
+<div id="f57" class="feedback"></div>
+</div><div class="exercise">
+<p><b>58.</b> The phone was ______ in China.</p>
+<div class="trans">El teléfono fue fabricado en China.</div>
+<input id="q58" autocomplete="off">
+<button onclick="check('q58',"made",'f58',"make \u2192 made \u2192 made")">Comprobar</button>
+<div id="f58" class="feedback"></div>
+</div><div class="exercise">
+<p><b>59.</b> The money was ______ by the police.</p>
+<div class="trans">El dinero fue encontrado por la policía.</div>
+<input id="q59" autocomplete="off">
+<button onclick="check('q59',"found",'f59',"find \u2192 found \u2192 found")">Comprobar</button>
+<div id="f59" class="feedback"></div>
+</div><div class="exercise">
+<p><b>60.</b> The letter was ______ this morning.</p>
+<div class="trans">La carta fue enviada esta mañana.</div>
+<input id="q60" autocomplete="off">
+<button onclick="check('q60',"sent",'f60',"send \u2192 sent \u2192 sent")">Comprobar</button>
+<div id="f60" class="feedback"></div>
+</div><div class="exercise">
+<p><b>61.</b> The presents were ______ online.</p>
+<div class="trans">Los regalos fueron comprados online.</div>
+<input id="q61" autocomplete="off">
+<button onclick="check('q61',"bought",'f61',"buy \u2192 bought \u2192 bought")">Comprobar</button>
+<div id="f61" class="feedback"></div>
+</div><div class="exercise">
+<p><b>62.</b> The thief was ______ by the police.</p>
+<div class="trans">El ladrón fue visto por la policía.</div>
+<input id="q62" autocomplete="off">
+<button onclick="check('q62',"seen",'f62',"see \u2192 saw \u2192 seen")">Comprobar</button>
+<div id="f62" class="feedback"></div>
+</div><div class="exercise">
+<p><b>63.</b> The story was ______ to the children.</p>
+<div class="trans">La historia fue contada a los niños.</div>
+<input id="q63" autocomplete="off">
+<button onclick="check('q63',"told",'f63',"tell \u2192 told \u2192 told")">Comprobar</button>
+<div id="f63" class="feedback"></div>
+</div><div class="exercise">
+<p><b>64.</b> The clothes were ______ by the models.</p>
+<div class="trans">La ropa fue llevada por los modelos.</div>
+<input id="q64" autocomplete="off">
+<button onclick="check('q64',"worn",'f64',"wear \u2192 wore \u2192 worn")">Comprobar</button>
+<div id="f64" class="feedback"></div>
+</div><div class="exercise">
+<p><b>65.</b> The prize was ______ by Natalia.</p>
+<div class="trans">El premio fue ganado por Natalia.</div>
+<input id="q65" autocomplete="off">
+<button onclick="check('q65',"won",'f65',"win \u2192 won \u2192 won")">Comprobar</button>
+<div id="f65" class="feedback"></div>
+</div><div class="exercise">
+<p><b>66.</b> The food was ______ by the family.</p>
+<div class="trans">La comida fue comida por la familia.</div>
+<input id="q66" autocomplete="off">
+<button onclick="check('q66',"eaten",'f66',"eat \u2192 ate \u2192 eaten")">Comprobar</button>
+<div id="f66" class="feedback"></div>
+</div><div class="exercise">
+<p><b>67.</b> The door was ______ at 9 o'clock.</p>
+<div class="trans">La puerta fue abierta a las 9.</div>
+<input id="q67" autocomplete="off">
+<button onclick="check('q67',"opened",'f67',"open \u2192 opened")">Comprobar</button>
+<div id="f67" class="feedback"></div>
+</div><div class="exercise">
+<p><b>68.</b> The tradition is ______ from generation to generation.</p>
+<div class="trans">La tradición es transmitida de generación en generación.</div>
+<input id="q68" autocomplete="off">
+<button onclick="check('q68',"passed",'f68',"pass \u2192 passed")">Comprobar</button>
+<div id="f68" class="feedback"></div>
+</div><div class="exercise">
+<p><b>69.</b> Corrige:<br>❌ The car was build in Spain.</p>
+
+<input id="q69" autocomplete="off">
+<button onclick="check('q69',"The car was built in Spain.",'f69',"build \u2192 built")">Comprobar</button>
+<div id="f69" class="feedback"></div>
+</div><div class="exercise">
+<p><b>70.</b> Corrige:<br>❌ English is speak here.</p>
+
+<input id="q70" autocomplete="off">
+<button onclick="check('q70',"English is spoken here.",'f70',"speak \u2192 spoken")">Comprobar</button>
+<div id="f70" class="feedback"></div>
+</div><div class="exercise">
+<p><b>71.</b> Corrige:<br>❌ The book was wrote by Shakespeare.</p>
+
+<input id="q71" autocomplete="off">
+<button onclick="check('q71',"The book was written by Shakespeare.",'f71',"write \u2192 written")">Comprobar</button>
+<div id="f71" class="feedback"></div>
+</div><div class="exercise">
+<p><b>72.</b> Corrige:<br>❌ The song was sang by the group.</p>
+
+<input id="q72" autocomplete="off">
+<button onclick="check('q72',"The song was sung by the group.",'f72',"sing \u2192 sung")">Comprobar</button>
+<div id="f72" class="feedback"></div>
+</div><div class="exercise">
+<p><b>73.</b> Corrige:<br>❌ The windows were clean yesterday.</p>
+
+<input id="q73" autocomplete="off">
+<button onclick="check('q73',"The windows were cleaned yesterday.",'f73',"regular participle: cleaned")">Comprobar</button>
+<div id="f73" class="feedback"></div>
+</div><div class="exercise">
+<p><b>74.</b> Corrige:<br>❌ The bridge was builded in 1995.</p>
+
+<input id="q74" autocomplete="off">
+<button onclick="check('q74',"The bridge was built in 1995.",'f74',"build is irregular")">Comprobar</button>
+<div id="f74" class="feedback"></div>
+</div><div class="exercise">
+<p><b>75.</b> Corrige:<br>❌ The presents were buy online.</p>
+
+<input id="q75" autocomplete="off">
+<button onclick="check('q75',"The presents were bought online.",'f75',"buy \u2192 bought")">Comprobar</button>
+<div id="f75" class="feedback"></div>
+</div><div class="exercise">
+<p><b>76.</b> Corrige:<br>❌ The thief was see by the police.</p>
+
+<input id="q76" autocomplete="off">
+<button onclick="check('q76',"The thief was seen by the police.",'f76',"see \u2192 seen")">Comprobar</button>
+<div id="f76" class="feedback"></div>
+</div><div class="exercise">
+<p><b>77.</b> Corrige:<br>❌ The story was tell to the children.</p>
+
+<input id="q77" autocomplete="off">
+<button onclick="check('q77',"The story was told to the children.",'f77',"tell \u2192 told")">Comprobar</button>
+<div id="f77" class="feedback"></div>
+</div><div class="exercise">
+<p><b>78.</b> Corrige:<br>❌ The clothes were wore by the models.</p>
+
+<input id="q78" autocomplete="off">
+<button onclick="check('q78',"The clothes were worn by the models.",'f78',"wear \u2192 worn")">Comprobar</button>
+<div id="f78" class="feedback"></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Errores para repasar</h2>
+<div id="errors" class="errorBox">Todavía no hay errores guardados.</div>
+</div>
+
+</div>
+
+<script>
+let score = 0;
+const total = 78;
+const completed = {};
+let errors = [];
+
+function normalize(text){
+return String(text).toLowerCase().trim().replace(/[.?!]/g,'').replace(/\s+/g,' ');
+}
+
+function updateScore(){
+const done = Object.keys(completed).length;
+const grade = Math.min(10, ((done/total)*10).toFixed(1));
+document.getElementById('score').innerText = score;
+document.getElementById('grade').innerText = grade;
+document.getElementById('done').innerText = done;
+}
+
+function check(inputId, correct, feedbackId, explanation){
+const user = normalize(document.getElementById(inputId).value);
+const answer = normalize(correct);
+const feedback = document.getElementById(feedbackId);
+
+if(user === answer){
+feedback.innerHTML = '✅ Correcto';
+feedback.className = 'feedback good';
+if(!completed[inputId]){
+score += 10;
+completed[inputId] = true;
+}
+updateScore();
+}else{
+feedback.innerHTML = '❌ Incorrecto.<br>✔ Respuesta: ' + correct + '<br>💡 ' + explanation;
+feedback.className = 'feedback bad';
+errors.push(inputId.replace('q','') + '. ' + correct + ' → ' + explanation);
+updateErrors();
+}
+}
+
+function updateErrors(){
+const box = document.getElementById('errors');
+if(errors.length === 0){
+box.innerHTML = 'Todavía no hay errores guardados.';
+}else{
+box.innerHTML = '<ul>' + errors.map(e => '<li>' + e + '</li>').join('') + '</ul>';
+}
+}
+
+function resetAll(){
+score = 0;
+errors = [];
+for(const k in completed) delete completed[k];
+document.querySelectorAll('input').forEach(i => i.value = '');
+document.querySelectorAll('.feedback').forEach(f => { f.innerHTML = ''; f.className='feedback'; });
+updateErrors();
+updateScore();
+}
+</script>
+
+</body>
+</html>
